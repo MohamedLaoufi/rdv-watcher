@@ -1,0 +1,14 @@
+name: RDV Watcher
+
+on:
+  schedule:
+    - cron: '*/5 * * * *'
+  workflow_dispatch:
+
+jobs:
+  watch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v3
+      - name: Run watcher
+        run: timeout 270 python3 watcher.py || true
